@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: becca-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: becca-data
+      mountPath: /app
+      sizeGB: 1
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
